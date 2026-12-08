@@ -1,3 +1,20 @@
+/* Mobile fixes (Step 2C)
+------------------------------------*/
+/* Include padding and borders in each element's width */
+* { box-sizing: border-box; }
+
+/* Images never grow wider than the box they sit in */
+img { max-width: 100%; height: auto; }
+
+/* The main wrapper shrinks on small screens but stops growing at 960px */
+.content-wrap {
+    width: 90%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 50px 2%;
+    overflow: hidden;
+}
+
 /* Color Palette
 #CCA4B4 - color 1
 #917278 - color 2
@@ -8,11 +25,7 @@
 /* Global styles 
 ------------------------------------*/
 html {
-    scroll-padding-top: 70px;
-	box-sizing: border-box;
-}
-*, *:before, *:after {
-	box-sizing: inherit;
+    scroll-padding-top: 100px;
 }
 
 body {
@@ -38,26 +51,19 @@ p {
     font-size: 20px;
 }
 
-.content-wrap {
-    max-width: 950px;
-    margin: 0 auto;
-    padding: 50px;
-    overflow: hidden;
-}
-
 /* Nav & Header & Footer 
 ------------------------------------*/
 /* Navigation bar styling */
 nav {
     background: #917278;
     display: flex;
-    gap: 30px;
+    flex-wrap: wrap;       /* links move to a new line on small screens */
+    gap: 10px 30px;
     justify-content: center;
-    position: fixed;                    
+    position: sticky;      /* stays on top without covering the header */
     padding: 15px;
     top: 0px;
-    left: 0px;
-    right: 0px;
+    z-index: 10;
 }
 
 nav a {
@@ -76,7 +82,6 @@ nav a:hover {
 header {
     background: #ba989f;
     font-family: "Playfair Display", serif;
-    padding-top: 55px;
 }
 
 header h1 {
@@ -96,6 +101,7 @@ header h2 {
 
 .column-narrow {
     width: 30%;
+    min-width: 200px;      /* keeps job titles readable */
     float: left;
     padding-right: 3%;
     min-height: 175px;
@@ -103,6 +109,7 @@ header h2 {
 
 .column-wide {
     width: 70%;
+    min-width: min(100%, 350px);  /* drops below the narrow column on phones */
     float: left;
     min-height: 225px;
 }
